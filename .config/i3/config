@@ -13,7 +13,7 @@ set $mod Mod4
 
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
-font pango:DejaVu Sans Mono 8
+font pango:JetBrainsMonoNerdFont Mono 8
 
 # This font is widely installed, provides lots of unicode glyphs, right-to-left
 # text rendering and scalability on retina/hidpi displays (thanks to pango).
@@ -41,6 +41,11 @@ bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT
 bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
 bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
 
+# Use brightnessctl to adjust brightness
+bindsym XF86MonBrightnessUp exec brightnessctl set +10%+
+bindsym XF86MonBrightnessDown exec brightnessctl set 10%-
+
+
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
 
@@ -50,6 +55,8 @@ tiling_drag modifier titlebar
 
 # start a terminal
 bindsym $mod+Return exec kitty
+bindsym $mod+b exec firefox
+bindsym $mod+Shift+s exec env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
 
 # kill focused window
 bindsym $mod+q kill
@@ -81,10 +88,10 @@ bindsym $mod+Shift+Up move up
 bindsym $mod+Shift+Right move right
 
 # split in horizontal orientation
-bindsym $mod+h split h
+bindsym $mod+v split h
 
 # split in vertical orientation
-bindsym $mod+v split v
+bindsym $mod+h split v
 
 # enter fullscreen mode for the focused container
 bindsym $mod+f fullscreen toggle
@@ -182,7 +189,6 @@ bindsym Ctrl+$mod+Print exec --no-startup-id maim --window $(xdotool getactivewi
 bindsym Ctrl+Shift+Print exec --no-startup-id maim --select | xclip -selection clipboard -t image/png
 
 bindsym $mod+l exec --no-startup-id ~/.config/i3/lock.sh
-bindsym $mod+g exec --no-startup-id ~/.config/i3/dmenu_search.sh
 
 # colors
 set $rosewater #f5e0dc
@@ -218,6 +224,14 @@ client.urgent            $peach    $base $peach $overlay0  $peach
 client.placeholder       $overlay0 $base $text  $overlay0  $overlay0
 client.background        $base
 
-exec_always feh --bg-fill ~/Pictures/wall.png
-exec_always picom &
-exec_always ~/.config/polybar/launch.sh &
+exec_always --no-startup-id feh --bg-fill ~/Pictures/images/wall.png
+exec_always --no-startup-id picom &
+exec_always --no-startup-id killall polybar
+exec_always --no-startup-id ~/.config/polybar/launch.sh &
+exec_always --no-startup-id setxkbmap -option caps:escape
+exec_always --no-startup-id xsetroot -cursor_name left_ptr
+exec_always --no-startup-id xinput set-prop "VEN_04F3:00 04F3:3259 Touchpad" "libinput Tapping Enabled" 1
+
+exec --no-startup-id export XCURSOR_THEME=Capitaine-Cursors
+exec --no-startup-id export XCURSOR_SIZE=32
+

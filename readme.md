@@ -2,7 +2,7 @@
 
 just a minimalistic rice.
 
-- distro - linux mint
+- distro - arch
 - wm - i3
 - compositor - picom
 - bar - polybar
@@ -11,4 +11,4 @@ just a minimalistic rice.
 
 ## preview
 
-![](./screenshot.png)
+![](./images/01.png)

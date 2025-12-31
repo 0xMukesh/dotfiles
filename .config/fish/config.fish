@@ -2,6 +2,22 @@ if status is-interactive
     # Commands to run in interactive sessions can go here
 end
 
+# ssh-agent
+if not set -q SSH_AGENT_PID
+    eval (ssh-agent -c)
+end
+
+# bun
+set --export BUN_INSTALL "$HOME/.bun"
+set --export PATH $BUN_INSTALL/bin $PATH
+
+# path
+fish_add_path -a ~/.local/bin
+fish_add_path -a ~/go/bin
+fish_add_path -a ~/.fly/bin
+fish_add_path -a ~/.local/share/solana/install/active_release/bin
+fish_add_path -a ~/.pulumi/bin
+
 # pnpm
 set -gx PNPM_HOME "/home/mukesh/.local/share/pnpm"
 if not string match -q -- $PNPM_HOME $PATH
@@ -9,26 +25,4 @@ if not string match -q -- $PNPM_HOME $PATH
 end
 # pnpm end
 
-function auto_nvm_use
-    if test -f .nvmrc
-        # Switch to the Node version specified in .nvmrc
-        nvm use (string trim (cat .nvmrc))
-    end
-end
-
-auto_nvm_use
-
-set -U fish_user_paths /usr/local/go/bin $fish_user_paths
-set -gx PATH $HOME/go/bin $PATH
-
-# custom functions
-function remove_path
-  if set -l index (contains -i "$argv" $fish_user_paths)
-    set -e fish_user_paths[$index]
-    echo "Removed $argv from the path"
-  end
-end
-
-# bun
-set --export BUN_INSTALL "$HOME/.bun"
-set --export PATH $BUN_INSTALL/bin $PATH
+export PATH="$PATH:/home/mukesh/.risc0/bin"
