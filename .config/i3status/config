@@ -1,0 +1,42 @@
+general {
+    colors = true
+    interval = 5
+}
+
+order += "battery 0"
+order += "volume master"
+order += "wireless wlp1s0"
+order += "cpu_usage"
+order += "memory"
+order += "disk /"
+order += "time"
+
+battery 0 {
+    format = "%status %percentage"
+}
+
+wireless wlp1s0 {
+    format_up = "%essid"
+    format_down = "no net"
+}
+
+volume master {
+    format = "VOL %volume"
+    format_muted = "VOL muted"
+}
+
+cpu_usage {
+    format = "CPU %usage"
+}
+
+memory {
+    format = "RAM %used"
+}
+
+disk "/" {
+    format = "DISK %avail"
+}
+
+time {
+    format = "%Y-%m-%d %H:%M"
+}
